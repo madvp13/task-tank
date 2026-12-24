@@ -95,6 +95,21 @@ body{background:var(--page,#2b2233)}
 <style>#foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #soundBtn{flex:none;margin:2px 16px -4px 0;padding:6px 4px;border:0;background:none;font:inherit;font-size:9px;letter-spacing:1px;color:#8d7f9b}
 #soundBtn[aria-pressed="true"]{color:#d9b96a}</style>
+<style>/* fit one phone screen */
+html,body{overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;align-items:safe center}
+.tight h1{margin-bottom:4px}
+.tight #shell{padding-top:8px;padding-bottom:14px}
+.tight #bezel{padding-top:9px;padding-bottom:6px}
+.tight ul{margin-top:8px}
+.tight li{margin-bottom:6px}
+.tight li input{padding:5px 8px}
+.tight .chk{width:36px;height:40px}
+.tight li.side{margin-top:18px;padding-top:15px;padding-bottom:6px}
+.tight #pad{margin-top:10px}
+.tight #dpad{grid-template:repeat(3,34px)/repeat(3,34px)}
+.tight .pill{margin-top:28px}
+</style>
 </head>
 <body>
 <main id="shell">

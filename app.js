@@ -533,4 +533,21 @@ $('#soundBtn').onclick=()=>{ soundOn=!soundOn; try{ localStorage.setItem(SOUND_K
 document.addEventListener('pointerdown',e=>{ if(e.target.id!=='soundBtn'&&soundOn&&(!audio||audio.state!=='running')) playSound(); });
 document.addEventListener('visibilitychange',()=>{ if(!audio) return; if(document.hidden) audio.suspend(); else if(soundOn) audio.resume(); });
 paintSound();
+/* ---------- size the whole thing to one screen ---------- */
+function fit(){
+  const shell=$('#shell'), body=document.body, css=getComputedStyle(body), test=$('#test');
+  const room=innerHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-12;
+  const tall=()=>shell.offsetHeight-(test?test.offsetHeight:0);
+  shell.style.zoom=shell.style.width=''; body.classList.remove('tight');
+  if(tall()<=room) return;
+  body.classList.add('tight');                                   // first close up the spacing
+  if(tall()>room){ shell.style.width=shell.offsetWidth+'px';    // keep the same layout, then shrink what is left over
+    shell.style.zoom=Math.max(.6,room/tall()); }
+}
+const typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
+addEventListener('resize',()=>{ if(!typing()) fit(); });        // the keyboard must not shrink the tank
+addEventListener('orientationchange',()=>setTimeout(fit,300));
+addEventListener('pageshow',fit);
+document.addEventListener('focusout',()=>setTimeout(()=>{ if(!typing()){ scrollTo(0,0); fit(); } },250));
 tidy(); rollover(); render(); syncTank(); requestAnimationFrame(frame);
+fit();
